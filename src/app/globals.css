@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0F172A;
+  --color-foreground: #F8FAFC;
+  --color-card: rgba(30, 41, 59, 0.7);
+  --color-card-foreground: #F8FAFC;
+  --color-primary: #10b981;
+  --color-primary-foreground: #022c22;
+  --color-accent: #6610f2;
+  --color-accent-foreground: #ffffff;
+  --color-border: rgba(255, 255, 255, 0.1);
+
+  --animate-waveform: waveform 1.5s ease-in-out infinite;
+
+  @keyframes waveform {
+    0%, 100% {
+      transform: scaleY(0.5);
+    }
+    50% {
+      transform: scaleY(1);
+    }
+  }
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    margin: 0;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    background-color: var(--color-card);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--color-border);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  }
+}
